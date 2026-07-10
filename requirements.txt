@@ -1,7 +1,7 @@
 aiogram==3.13.0
 sqlalchemy==2.0.30
 psycopg2-binary==2.9.9
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 google-genai>=1.0.0
 nudenet>=3.4.2
 cryptography>=42.0.0
