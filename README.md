@@ -43,7 +43,7 @@ Himoyalangan guruhdagi har bir xabar arzondan qimmatga qarab boruvchi zanjir orq
    - Yuklab olinadigan binar fayl havolasi, behayo kanal havolasi yoki aniq behayo rasm (NudeNet) → **bloklash + o‘chirish** (jiddiy holat, hamma narsadan ustun turadi).
    - Shubhali rasmlar bo‘yicha chora ko‘rilmaydi — haqiqiy foydalanuvchilarning ovozini noto‘g‘ri o‘chirib qo‘ymaslik uchun bot faqat aniq xulosa bo‘lgandagina harakat qiladi.
 2. **Kalit so‘z qatlami (bepul)** — kichik, yuqori aniqlikdagi regex ro‘yxati (`patterns/seed_patterns.txt`) va har bir guruh uchun adminlar tomonidan o‘rgatilgan kalit so‘zlar.
-3. **Sun’iy intellekt qatlami (BYOK, ixtiyoriy)** — agar guruh Gemini kalitini o‘rnatgan bo‘lsa, shubhali xabarlar Gemini 2.5 Flash tomonidan kattalar uchun/flirt ko‘rinishidagi spamga tekshiriladi. Xarajatlarni nazorat qilish uchun so‘rovlar tezligi cheklangan.
+3. **Sun’iy intellekt qatlami (BYOK, ixtiyoriy)** — agar guruh Gemini kalitini o‘rnatgan bo‘lsa, shubhali xabarlar Gemini 3.1 Flash-Lite tomonidan kattalar uchun/flirt ko‘rinishidagi spamga tekshiriladi. Xarajatlarni nazorat qilish uchun so‘rovlar tezligi cheklangan.
 4. **Ommaviy hujum detektori** — 2 daqiqa ichida 3 tadan ortiq akkauntdan kelgan bir xil xabarlar muvofiqlashtirilgan guruh deb hisoblanadi.
 
 Aniqlangan spam o‘chiriladi; yuboruvchining ovozi o‘chiriladi (24 soat, qayta tiklash mumkin) yoki bloklanadi (jiddiy holatlar / bot guruhlari), guruh adminlari esa Bloklash/Ovozini yoqish tugmalari bo‘lgan ogohlantirish oladi. Hamma narsa har bir guruh uchun alohida ishlaydi va bot `/enable` buyrug‘i berilmagan guruhlarda mutlaqo jim turadi.
@@ -74,7 +74,7 @@ pip install -r requirements.txt
 | `ADMIN_TELEGRAM_IDS` | ✅ | Vergul bilan ajratilgan operator ID-lari (tizim ogohlantirishlari + `/stats`) |
 | `KEY_ENCRYPTION_SECRET` | ✅ | Har bir guruhning Gemini kalitini shifrlash uchun Fernet kaliti. Yaratish: `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` |
 | `BASE_URL` | ✅ | Botning ommaviy HTTPS URL manzili (`/setkey` havolasini yaratadi) |
-| `GEMINI_PRICE_IN` / `GEMINI_PRICE_OUT` | ➖ | `/tokens` xarajatlar smetasi uchun $/1 mln token (standart `0.30` / `2.50`) |
+| `GEMINI_PRICE_IN` / `GEMINI_PRICE_OUT` | ➖ | `/tokens` xarajatlar smetasi uchun $/1 mln token (standart `0.25` / `1.50`) |
 | `REPORT_HOUR` | ➖ | Ertalabki hisobot uchun mahalliy vaqt (Asia/Tashkent) (standart `9`) |
 | `MAX_GROUPS_PER_OWNER` | ➖ | Suiiste’mol qilishdan himoya: bitta operator bo‘lmagan foydalanuvchi `/enable` qilishi mumkin bo‘lgan maksimal guruhlar soni (standart `20`) |
 
@@ -108,7 +108,7 @@ Har bir reliz git tegi (`vX.Y.Z`) hisoblanadi. Orqaga qaytarish uchun oldingi te
 
 ## 🛠️ Texnologiyalar to‘plami
 
-Python 3.11 · [aiogram 3](https://docs.aiogram.dev/) · SQLAlchemy 2 + PostgreSQL · Google Gemini 2.5 Flash (BYOK) · [NudeNet](https://github.com/notAI-tech/NudeNet) (mahalliy NSFW modeli) · aiohttp.
+Python 3.11 · [aiogram 3](https://docs.aiogram.dev/) · SQLAlchemy 2 + PostgreSQL · Google Gemini 3.1 Flash-Lite (BYOK) · [NudeNet](https://github.com/notAI-tech/NudeNet) (mahalliy NSFW modeli) · aiohttp.
 
 ## 📄 Litsenziya
 

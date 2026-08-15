@@ -19,19 +19,19 @@ from spam_bot.core import usage
 # --- cost ----------------------------------------------------------------------
 
 def test_cost_usd_default_rates():
-    # 1M in + 1M out at $0.30 / $2.50 -> $2.80
-    assert abs(usage.cost_usd("gemini-2.5-flash", 1_000_000, 1_000_000) - 2.80) < 1e-9
+    # 1M in + 1M out at $0.25 / $1.50 -> $1.75
+    assert abs(usage.cost_usd("gemini-3.1-flash-lite", 1_000_000, 1_000_000) - 1.75) < 1e-9
 
 
 def test_cost_usd_unknown_model_falls_back_to_default():
-    assert abs(usage.cost_usd("mystery", 1_000_000, 0) - 0.30) < 1e-9
+    assert abs(usage.cost_usd("mystery", 1_000_000, 0) - 0.25) < 1e-9
 
 
 def test_cost_usd_respects_overridden_pricing():
     saved = usage.PRICING.copy()
-    usage.PRICING["gemini-2.5-flash"] = (1.0, 2.0)
+    usage.PRICING["gemini-3.1-flash-lite"] = (1.0, 2.0)
     try:
-        assert abs(usage.cost_usd("gemini-2.5-flash", 1_000_000, 1_000_000) - 3.0) < 1e-9
+        assert abs(usage.cost_usd("gemini-3.1-flash-lite", 1_000_000, 1_000_000) - 3.0) < 1e-9
     finally:
         usage.PRICING.clear()
         usage.PRICING.update(saved)
@@ -59,11 +59,11 @@ def test_seconds_until_hour_rolls_to_tomorrow():
 # --- formatting ----------------------------------------------------------------
 
 def test_format_window_shows_model_tokens_and_cost():
-    rows = [(-100, "gemini-2.5-flash", 1000, 2000, 3000)]
+    rows = [(-100, "gemini-3.1-flash-lite", 1000, 2000, 3000)]
     out = usage.format_window(rows, "Yesterday")
-    assert "gemini-2.5-flash" in out
+    assert "gemini-3.1-flash-lite" in out
     assert "3,000 tokens" in out
-    assert "$0.0053" in out          # 1000/1e6*0.3 + 2000/1e6*2.5
+    assert "$0.0033" in out          # 1000/1e6*0.25 + 2000/1e6*1.5
     assert "Total" in out
 
 

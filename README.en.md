@@ -43,7 +43,7 @@ Every message in a protected group runs through a cheap-to-expensive pipeline; t
    - Downloadable-binary link, explicit-channel link, or a clearly-explicit photo (NudeNet) → **ban + delete** (severe, priority over everything else).
    - Ambiguous photos take **no action** — the bot only acts on a clear verdict, to avoid muting real users.
 2. **Keyword layer (free)** — a small, high-signal regex list (`patterns/seed_patterns.txt`) plus per-group admin-taught keywords.
-3. **AI layer (BYOK, optional)** — if the group set a Gemini key, a clean message is classified by Gemini 2.5 Flash for adult/flirt-bait spam. Rate-limited as a cost guard.
+3. **AI layer (BYOK, optional)** — if the group set a Gemini key, a clean message is classified by Gemini 3.1 Flash-Lite for adult/flirt-bait spam. Rate-limited as a cost guard.
 4. **Burst detector** — identical messages from 3+ accounts in 2 minutes are treated as a coordinated ring.
 
 Detected spam is deleted; the sender is muted (24h, recoverable) or banned (severe / bot rings), and the group's admins get an alert with Ban/Unmute buttons. Everything is scoped per group, and the bot stays completely silent in groups that haven't run `/enable`.
@@ -74,7 +74,7 @@ Copy `.env.example` to `.env` and fill it in:
 | `ADMIN_TELEGRAM_IDS` | ✅ | Comma-separated operator IDs (system alerts + `/stats`) |
 | `KEY_ENCRYPTION_SECRET` | ✅ | Fernet key encrypting each group's Gemini key. Generate: `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` |
 | `BASE_URL` | ✅ | Public HTTPS URL of the bot (builds the `/setkey` link) |
-| `GEMINI_PRICE_IN` / `GEMINI_PRICE_OUT` | ➖ | $/1M tokens for `/tokens` cost estimates (default `0.30` / `2.50`) |
+| `GEMINI_PRICE_IN` / `GEMINI_PRICE_OUT` | ➖ | $/1M tokens for `/tokens` cost estimates (default `0.25` / `1.50`) |
 | `REPORT_HOUR` | ➖ | Local hour (Asia/Tashkent) for the morning report (default `9`) |
 | `MAX_GROUPS_PER_OWNER` | ➖ | Abuse guard: max groups one non-operator may `/enable` (default `20`) |
 
@@ -108,7 +108,7 @@ Each release is a git tag (`vX.Y.Z`). To roll back, redeploy the previous tag; t
 
 ## 🛠️ Tech stack
 
-Python 3.11 · [aiogram 3](https://docs.aiogram.dev/) · SQLAlchemy 2 + PostgreSQL · Google Gemini 2.5 Flash (BYOK) · [NudeNet](https://github.com/notAI-tech/NudeNet) (local NSFW model) · aiohttp.
+Python 3.11 · [aiogram 3](https://docs.aiogram.dev/) · SQLAlchemy 2 + PostgreSQL · Google Gemini 3.1 Flash-Lite (BYOK) · [NudeNet](https://github.com/notAI-tech/NudeNet) (local NSFW model) · aiohttp.
 
 ## 📄 License
 
