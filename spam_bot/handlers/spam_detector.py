@@ -26,7 +26,7 @@ except Exception as _e:
 
 router = Router()
 
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.1-flash-lite"
 
 _client_cache: dict = {}  # sha256(key) -> genai.Client
 
@@ -76,7 +76,7 @@ def _gemini_classify(text: str, client, group_id=None) -> str | None:
             config={
                 "system_instruction": SPAM_SYSTEM_INSTRUCTION,
                 "response_mime_type": "application/json",
-                "thinking_config": {"thinking_budget": 0},  # ~2x faster, no accuracy loss (benchmarked)
+                # No thinking cap: Gemini 3.x rejects thinking_budget (2.5-era knob).
             },
         )
         _record_usage(response, group_id)
